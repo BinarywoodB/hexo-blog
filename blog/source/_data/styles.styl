@@ -1,0 +1,236 @@
+// About page — minimal editorial layout (scoped to .about-page)
+.about-page {
+  // Indigo drawn from the Hokusai wave in the portrait
+  --about-accent: #24346b;
+  --about-muted: #8a8580;
+  --about-rule: rgba(0, 0, 0, .12);
+  color: var(--text-color);
+  line-height: 1.7;
+
+  p, dl, dd { margin: 0; text-align: left; }
+  a { border-bottom: none; }
+  h1, h2, h3 { border: none; margin: 0; padding: 0; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .about-page {
+    --about-accent: #a9b8e8;
+    --about-muted: #8f8f8f;
+    --about-rule: rgba(255, 255, 255, .14);
+  }
+}
+
+// Hero
+.about-page .about-hero {
+  text-align: center;
+  margin-bottom: 56px;
+
+  p { text-align: center; }
+}
+
+.about-page .about-portrait {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto 44px;
+  border-radius: 2px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .35);
+}
+
+.about-page .about-name {
+  font-size: 2.8em;
+  font-weight: 300;
+  letter-spacing: .04em;
+  line-height: 1.1;
+}
+
+.about-page .about-name-cn {
+  color: var(--about-muted);
+  font-size: .9em;
+  letter-spacing: .6em;
+  margin: 10px 0 26px -.6em;
+}
+
+.about-page .about-title {
+  font-size: .72em;
+  font-weight: 600;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+.about-page .about-subtitle {
+  color: var(--about-muted);
+  margin-top: 6px;
+}
+
+.about-links {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 28px;
+
+  a {
+    color: var(--text-color);
+    font-size: .72em;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--about-rule) !important;
+    transition: color .25s ease, border-color .25s ease;
+
+    &:hover {
+      color: var(--about-accent);
+      border-bottom-color: var(--about-accent) !important;
+    }
+  }
+}
+
+// Lead
+.about-page .about-lead {
+  max-width: 560px;
+  margin: 0 auto 56px;
+  font-size: 1.12em;
+  line-height: 1.85;
+  text-align: center;
+}
+
+// Section headings: centered small caps between hairlines
+.about-page .about-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 72px 0 36px;
+  color: var(--about-muted);
+  font-size: .7em;
+  font-weight: 500;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--about-rule);
+    // Override NexT's heading anchor decoration
+    position: static;
+    width: auto;
+    border: none;
+  }
+}
+
+// Two-column rows: time on the left, content on the right
+.about-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.about-page .about-when {
+  color: var(--about-muted);
+  font-size: .7em;
+  letter-spacing: .14em;
+  padding-top: 6px;
+  text-transform: uppercase;
+
+  span {
+    display: block;
+    margin-top: 2px;
+    letter-spacing: .08em;
+    text-transform: none;
+    font-size: 1.15em;
+  }
+}
+
+.about-page .about-role {
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.about-page .about-org {
+  color: var(--about-muted);
+  font-size: .86em;
+  margin-top: 2px;
+}
+
+.about-page .about-projects {
+  margin-top: 20px;
+
+  dt {
+    color: var(--about-accent);
+    font-size: .95em;
+    font-weight: 600;
+    margin-top: 16px;
+
+    &:first-child { margin-top: 0; }
+  }
+
+  dd {
+    font-size: .9em;
+    margin-top: 2px;
+  }
+}
+
+.about-row:has(.about-skill) { margin-bottom: 18px; }
+
+.about-page .about-skill { font-size: .95em; }
+
+// Education: muted monochrome logos that regain color on hover
+.about-school {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.about-page .about-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin: 0;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: .55;
+  transition: filter .3s ease, opacity .3s ease;
+}
+
+.about-row:hover .about-logo {
+  filter: none;
+  opacity: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .about-page .about-logo { filter: grayscale(1) brightness(1.6); }
+}
+
+// Closing
+.about-coda {
+  margin-top: 88px;
+  padding-top: 40px;
+  border-top: 1px solid var(--about-rule);
+  text-align: center;
+
+  p {
+    font-size: 1.05em;
+    text-align: center;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--about-accent);
+    font-size: .74em;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-page .about-name { font-size: 2.3em; }
+  .about-links { gap: 20px; }
+  .about-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .about-page .about-when span { display: inline; margin-left: 8px; }
+}

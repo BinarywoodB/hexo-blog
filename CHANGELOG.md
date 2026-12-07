@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Updated CV page to the 2026-12 CV (added `CV_DiLin202612.pdf` / `.docx`)
+- Updated about page with latest title, experience, education, and skills from the 2026-12 CV
+- Redesigned about page with a minimal editorial layout (centered portrait, hairline sections, two-column timeline) with styles in `source/_data/styles.styl`
+
+### Fixed
+- Hid the NexT 3px headband bar that showed as a dark line at the top of every page
+
 ## [2.1.0] - 2026-05-03
 
 ### Added
